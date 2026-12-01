@@ -1,0 +1,94 @@
+/* Layout: a full-bleed tiled floor is the page; a control strip sits under it, then a two-column anatomy sheet. */
+:root{
+  --bg:#ECEFEA; --panel:#E0E5DF; --ink:#18262B; --muted:#56666A; --line:#C4CDC7; --accent:#2B4C9B; --on-accent:#F4F6F1;
+  --t0:#2B4C9B; --t1:#2A8A84; --t2:#94C29E; --t3:#E2A62B; --t4:#D65D38; --t5:#7B3F68;
+  --display:"Bricolage Grotesque Variable","Avenir Next",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12191C; --panel:#1B2529; --ink:#E6ECE8; --muted:#93A3A4; --line:#2E3C40; --accent:#E8B340; --on-accent:#16130A;
+  --t0:#4467C4; --t1:#2F9E97; --t2:#A3CFAC; --t3:#E8B340; --t4:#E06B45; --t5:#99527F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12191C; --panel:#1B2529; --ink:#E6ECE8; --muted:#93A3A4; --line:#2E3C40; --accent:#E8B340; --on-accent:#16130A;
+  --t0:#4467C4; --t1:#2F9E97; --t2:#A3CFAC; --t3:#E8B340; --t4:#E06B45; --t5:#99527F; color-scheme:dark}
+
+/* Base reset the artifact host used to supply. */
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:28px 18px;display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,5rem);line-height:.95;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.dek{max-width:58ch;color:var(--muted);margin:6px 0 0}
+.dek b{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 0;padding:0;list-style:none;font-size:14.5px}
+.links a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.links a:hover{text-decoration-thickness:3px}
+#stage{display:block;width:100%;height:clamp(360px,62vw,620px);background:var(--bg);border-block:1px solid var(--line);cursor:pointer;touch-action:manipulation}
+#stage:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.controls .wrap{padding-block:16px 8px;display:flex;flex-direction:column;gap:14px}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.now h2{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin:0}
+.now .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+#note{margin:0;max-width:65ch;min-height:3.1em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:64px;flex:none}
+button{font:500 14px/1 var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);padding:10px 14px;border-radius:2px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{accent-color:var(--accent);flex:1 1 140px;min-width:120px;max-width:240px}
+label.zoom{flex:1 1 240px;white-space:nowrap}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+label.chk input{accent-color:var(--accent);width:18px;height:18px}
+.views{margin-top:12px}
+.views #theme{margin-left:auto}
+.keys{margin:0;font-size:13px;color:var(--muted)}
+.keys kbd{font:600 11.5px/1 var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:2px 5px;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#poster .wrap{max-width:1320px;padding-block:4px 4px}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 10px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}}
+.sw{padding:0;display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;color:inherit;text-decoration:none}
+.sw canvas{display:block;width:100%;aspect-ratio:1;outline:1px solid var(--line)}
+.sw:hover canvas,.sw:focus-visible canvas{outline:2px solid var(--ink)}
+.sw:focus-visible{outline:none}
+.sw span{font:400 11px/1.2 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .wrap{padding-block:36px 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 48px;align-items:start}
+@media (max-width:760px){.sheet .wrap{grid-template-columns:minmax(0,1fr)}}
+.sheet h3{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.sheet p{margin:0 0 12px;max-width:62ch}
+.fig{background:var(--panel);padding:16px}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:var(--mono);font-size:10px;fill:var(--ink)}
+.fig .v{font-weight:600;font-size:11px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 0;font-size:14px}
+dt{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.units figure{margin:0;background:var(--panel);padding:12px}
+.units figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+.src{font-size:13.5px;color:var(--muted)}
+.src a{color:inherit}
+
+/* Print: the poster on one page; a single floor prints as its canvas. Controls and prose are left out. */
+@media print{
+  @page{margin:12mm}
+  :root{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{background:#fff}
+  .views,.links,.dek,.controls .row,.keys,.sheet{display:none!important}
+  header .wrap{padding-block:0 8mm}
+  h1{font-size:28pt}
+  #poster .wrap{max-width:none;padding:0}
+  .grid{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:4mm 3mm}
+  .sw{break-inside:avoid}
+  .sw canvas{outline:0.3pt solid #999}
+  .sw span{font-size:7pt;color:#333}
+  #stage{border:0;height:auto;aspect-ratio:auto;max-height:170mm;object-fit:contain}
+}

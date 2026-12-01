@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Versatile</title>
+<meta name="description" content="One five-sided tile, 64 different floors. An interactive explorer for the TH-pentagon that Marjorie Rice used for the floor of the Mathematical Association of America lobby.">
+<meta name="theme-color" content="#ECEFEA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12191C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Versatile: 64 floors from one pentagon">
+<meta property="og:description" content="An interactive explorer for Marjorie Rice's TH-pentagon. Every floor is made of nothing but this one five-sided tile.">
+<!-- site-urls: canonical, og:url and og:image are added at build time from VITE_SITE_URL (see vite.config.js) -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A floor of interlocking pentagons in solid quilt-fabric colours">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Marjorie Rice · TH-pentagon</div>
+  <h1>The Versatile</h1>
+  <p class="dek">One five-sided tile. <b id="count">64</b> different floors below, every one made of nothing else. Tap a tile to light up each copy that repeats with it.</p>
+  <ul class="links">
+    <li><a href="https://www.instagram.com/p/DfVfQAzBQCX/" rel="noopener">Watch the story ↗</a></li>
+    <li><a href="https://marketplace.sendcutsend.com/p/CA57W892/marjorie-rice-inspired-pentagon-quilt-template" rel="noopener">Pentagon quilt template on SendCutSend ↗</a></li>
+  </ul>
+  <div class="row views"><button id="v0" aria-pressed="true">One floor</button><button id="v1" aria-pressed="false">Poster of all <span id="count2">64</span></button><button id="theme" aria-label="Change colour theme">Theme: Auto</button></div>
+</div></header>
+<main>
+<section id="poster" hidden aria-label="Poster of every floor"><div class="wrap"><div class="grid" id="grid"></div></div></section>
+<canvas id="stage" class="solo" tabindex="0" aria-label="A floor tiled with copies of one pentagon. Press Enter to highlight a tile, up and down arrows to pick another, Escape to clear." aria-describedby="note"></canvas>
+<section class="controls"><div class="wrap">
+  <div class="now solo"><h2 id="name">Rosette</h2><span class="meta" id="meta"></span></div>
+  <p id="note" class="solo"></p>
+  <div class="row solo"><span class="lab">Floor</span>
+    <button id="prev" aria-label="Previous floor">←</button><button id="next" class="go">Next floor →</button><button id="rand">Surprise me</button>
+  </div>
+  <div class="row solo"><span class="lab">Famous</span>
+    <button id="f0" data-f="0">Rosette</button><button id="f1" data-f="1">Rice 1995</button><button id="f2" data-f="2">Parallel bond</button>
+  </div>
+  <div class="row"><span class="lab">Colour</span>
+    <button id="c3" data-c="3" aria-pressed="true">Quilt</button><button id="c0" data-c="0" aria-pressed="false">By direction</button><button id="c1" data-c="1" aria-pressed="false">By trio</button><button id="c2" data-c="2" aria-pressed="false">By handedness</button>
+  </div>
+  <div class="row solo"><span class="lab">View</span>
+    <label class="chk"><input type="checkbox" id="outline"> Outline the trios</label>
+    <label class="chk zoom" for="zoom">Tile size <input type="range" id="zoom" min="12" max="64" value="46"></label>
+  </div>
+  <div class="row"><span class="lab">Save</span>
+    <button id="dl-floor-png" class="solo">Floor PNG</button><button id="dl-floor-svg" class="solo">Floor SVG</button><button id="dl-poster-png">Poster PNG</button><button id="dl-poster-svg">Poster SVG</button><button id="print">Print poster</button>
+  </div>
+  <p class="keys solo"><kbd>←</kbd> <kbd>→</kbd> change floor. Tab to the floor, then <kbd>Enter</kbd> highlights a tile, <kbd>↑</kbd> <kbd>↓</kbd> pick another, <kbd>Esc</kbd> clears.</p>
+  <p id="live" class="sr" aria-live="polite"></p>
+</div></section>
+<section class="sheet"><div class="wrap">
+  <div>
+    <div class="fig">
+      <svg viewBox="0 0 270 182" role="img" aria-label="The pentagon with corners A to E, split into two equilateral triangles and one flat isosceles triangle">
+        <polygon points="30,150 170,150 100,28.8" fill="var(--t1)" fill-opacity=".45"/>
+        <polygon points="170,150 240,28.8 100,28.8" fill="var(--t2)" fill-opacity=".6"/>
+        <polygon points="30,150 100,28.8 30,69.2" fill="var(--t3)" fill-opacity=".7"/>
+        <polygon points="30,150 170,150 240,28.8 100,28.8 30,69.2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M170,150 100,28.8 30,150" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text class="v" x="16" y="162">A</text><text class="v" x="176" y="162">B</text><text class="v" x="246" y="28">C</text><text class="v" x="96" y="20">D</text><text class="v" x="14" y="68">E</text>
+        <text x="36" y="143">90°</text><text x="138" y="143">120°</text><text x="206" y="42">60°</text><text x="98" y="44">150°</text><text x="35" y="78">120°</text>
+        <text x="94" y="165">1</text><text x="212" y="96">1</text><text x="166" y="22">1</text><text x="50" y="42">1/√3</text><text x="2" y="114">1/√3</text>
+      </svg>
+    </div>
+    <dl>
+      <dt>Angles</dt><dd>90°, 120°, 60°, 150°, 120°</dd>
+      <dt>Sides</dt><dd>1, 1, 1, 1/√3, 1/√3</dd>
+      <dt>Area</dt><dd>7⁄3 of a unit equilateral triangle</dd>
+      <dt>Type 1</dt><dd>B + C = 180°, so AB runs parallel to CD</dd>
+      <dt>Type 5</dt><dd>C = 60° and E = 120°, each between two equal sides</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Why this one tile can do so much</h3>
+    <p>The pentagon is two equilateral triangles with a flat isosceles triangle on the side. Every angle is a multiple of 30°, so its corners close up around a point in many ways: four A's, three B's, six C's, three E's, or one each of A, D and E.</p>
+    <p>Put three tiles together at E and they make a shape of seven triangles, a heptiamond. That is what TH stands for: trisected heptiamond. Each tile can sit either way round, which gives two trios.</p>
+    <div class="units">
+      <figure><svg id="u0" viewBox="0 0 100 100" role="img" aria-label="Windmill trio"></svg><figcaption>Windmill: all three lean the same way</figcaption></figure>
+      <figure><svg id="u1" viewBox="0 0 100 100" role="img" aria-label="Ship trio"></svg><figcaption>Ship: one tile flipped</figcaption></figure>
+    </div>
+    <p>Any way of fitting windmills and ships together on a triangle grid is a pentagon floor. An exhaustive search for this page found 63 of them that repeat in 24 tiles or fewer, counting mirror images once. The parallel bond is the 64th and works differently: it never puts three E's together.</p>
+    <p>Marjorie Rice, a San Diego homemaker with no training past high school maths, found four new families of tiling pentagons in the 1970s. In 1995 she used this tile for a new pattern that now paves the lobby of the Mathematical Association of America in Washington. The Rice 1995 floor here is rebuilt from the published description of that pattern: windmills only, 18 tiles to a repeat.</p>
+    <p>The Quilt colours are modelled on a real quilt: one solid fabric to each tile, and no two similar fabrics ever touching.</p>
+    <p class="src">Geometry and the TH name follow Sugimoto and Araki, <a href="https://arxiv.org/abs/1704.03997">Convex pentagon tilings and heptiamonds</a> (2017), who show the family is infinite and includes floors that never repeat.</p>
+  </div>
+</div></section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
