@@ -12,6 +12,8 @@ import { floors, floorFromHash } from './floors.js';
 import { layout } from './layout.js';
 import { readColors, paintFloor, paintSwatch, MODE_NAMES } from './render.js';
 import { download, floorPNG, floorSVGFile, posterPNG, posterSVGFile } from './exports.js';
+import { lazyInstagram, lazyYouTube } from './sections.js';
+import templateDrawing from './assets/template-drawing.svg?raw';
 
 const $ = (id) => document.getElementById(id);
 const cv = $('stage'), ctx = cv.getContext('2d');
@@ -158,8 +160,11 @@ function setHash(h, push) {
   if (location.hash == want || (!location.hash && h == floors[0].slug && !push)) return;
   history[push ? 'pushState' : 'replaceState'](null, '', want);
 }
+// Page sections are ordinary anchors: following one scrolls there and changes nothing else.
+const SECTIONS = ['#explore', '#story', '#make', '#about'];
 function route() {
   const h = location.hash;
+  if (SECTIONS.includes(h)) return;
   if (h == '#poster') { if (view != 'poster') setView('poster', false); return; }
   const n = floorFromHash(h);
   if (view == 'poster') setView('', false);
@@ -192,6 +197,14 @@ function unit(id, v) {
     '" fill="var(--t' + [0, 3, 4][k] + ')" stroke="var(--panel)" stroke-width="2" stroke-linejoin="round"/>').join('');
 }
 unit('u0', 0); unit('u1', 1);
+$('template-drawing').innerHTML = templateDrawing;
+{
+  const svg = $('template-drawing').querySelector('svg');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Drawing of the pentagon quilt template: 6.42 inch sides on the sewing line, a quarter-inch seam allowance, and slots and 0.11 inch holes for marking the sewing line.');
+}
+lazyInstagram($('story'));
+lazyYouTube($('full-talk'));
 
 // ---- Theme: auto (follows the system), light or dark --------------------------------------------
 

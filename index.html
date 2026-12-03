@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Versatile</title>
-<meta name="description" content="One five-sided tile, 64 different floors. An interactive explorer for the TH-pentagon that Marjorie Rice used for the floor of the Mathematical Association of America lobby.">
+<meta name="description" content="One five-sided tile, 64 different floors. An interactive explorer for the TH-pentagon that Marjorie Rice used for the floor of the Mathematical Association of America lobby, with the story of the tile and a quilt template you can buy.">
 <meta name="theme-color" content="#ECEFEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12191C" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -20,18 +20,24 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a class="mark" href="#explore">The Versatile</a>
+  <a class="nl" href="#explore">Explore</a><a class="nl" href="#story">Story</a><a class="nl" href="#about">Anatomy</a>
+  <a class="btn go buy" href="https://marketplace.sendcutsend.com/p/CA57W892/marjorie-rice-inspired-pentagon-quilt-template" rel="noopener">Get the template<span class="ext" aria-hidden="true"> ↗</span></a>
+</div></nav>
 <header><div class="wrap">
   <div class="eyebrow">Marjorie Rice · TH-pentagon</div>
   <h1>The Versatile</h1>
   <p class="dek">One five-sided tile. <b id="count">64</b> different floors below, every one made of nothing else. Tap a tile to light up each copy that repeats with it.</p>
-  <ul class="links">
-    <li><a href="https://www.instagram.com/p/DfVfQAzBQCX/" rel="noopener">Watch the story ↗</a></li>
-    <li><a href="https://marketplace.sendcutsend.com/p/CA57W892/marjorie-rice-inspired-pentagon-quilt-template" rel="noopener">Pentagon quilt template on SendCutSend ↗</a></li>
-  </ul>
-  <div class="row views"><button id="v0" aria-pressed="true">One floor</button><button id="v1" aria-pressed="false">Poster of all <span id="count2">64</span></button><button id="theme" aria-label="Change colour theme">Theme: Auto</button></div>
+  <div class="row cta">
+    <a class="btn go" href="#make">Sew it yourself: get the template</a>
+    <a class="btn" href="#story">▶ Watch the story</a>
+  </div>
 </div></header>
 <main>
-<section id="poster" hidden aria-label="Poster of every floor"><div class="wrap"><div class="grid" id="grid"></div></div></section>
+<section id="explore" aria-label="Explore the floors">
+<div class="wrap"><div class="row views"><button id="v0" aria-pressed="true">One floor</button><button id="v1" aria-pressed="false">Poster of all <span id="count2">64</span></button><button id="theme" aria-label="Change colour theme">Theme: Auto</button></div></div>
+<div id="poster" hidden aria-label="Poster of every floor"><div class="wrap"><div class="grid" id="grid"></div></div></div>
 <canvas id="stage" class="solo" tabindex="0" aria-label="A floor tiled with copies of one pentagon. Press Enter to highlight a tile, up and down arrows to pick another, Escape to clear." aria-describedby="note"></canvas>
 <section class="controls"><div class="wrap">
   <div class="now solo"><h2 id="name">Rosette</h2><span class="meta" id="meta"></span></div>
@@ -55,7 +61,52 @@
   <p class="keys solo"><kbd>←</kbd> <kbd>→</kbd> change floor. Tab to the floor, then <kbd>Enter</kbd> highlights a tile, <kbd>↑</kbd> <kbd>↓</kbd> pick another, <kbd>Esc</kbd> clears.</p>
   <p id="live" class="sr" aria-live="polite"></p>
 </div></section>
-<section class="sheet"><div class="wrap">
+</section>
+
+<section id="story" class="band" aria-labelledby="story-h"><div class="wrap split">
+  <div class="video">
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfVfQAzBQCX/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned>
+      <a class="reel-card" href="https://www.instagram.com/reel/DfVfQAzBQCX/" rel="noopener">
+        <span class="play" aria-hidden="true"></span>
+        <span class="reel-t">Marjorie Rice and the quilt</span>
+        <span class="reel-s">Watch the video on Instagram ↗</span>
+      </a>
+    </blockquote>
+  </div>
+  <div>
+    <div class="eyebrow">The story</div>
+    <h2 id="story-h">Marjorie Rice and the quilt</h2>
+    <p>An excerpt from a talk David Nichols (<a href="https://www.instagram.com/polyhedrist/" rel="noopener">@polyhedrist</a>) gave at the Loupe shop for Portland Design Month 2026.</p>
+    <p>Marjorie Rice, a San Diego homemaker with no training past high school maths, found four new families of tiling pentagons in the 1970s, at her kitchen table. In 1995 she used this tile for a new pattern that now paves the lobby of the Mathematical Association of America in Washington. The Rice 1995 floor in the explorer is rebuilt from the published description of that pattern: windmills only, 18 tiles to a repeat.</p>
+    <p>The Quilt colours in the explorer are modelled on a real quilt: one solid fabric to each tile, and no two similar fabrics ever touching.</p>
+    <details class="talk" id="full-talk">
+      <summary><span class="talk-t">Watch the full talk</span><span class="talk-s">Why Our Robotics Shop Is Full of Sculptures · YouTube</span></summary>
+      <div class="talk-frame" data-yt="z2H__iYTN64" data-title="Why Our Robotics Shop Is Full of Sculptures | David Nichols at Portland Design Month 2026"></div>
+      <p class="fine"><a href="https://www.youtube.com/watch?v=z2H__iYTN64" rel="noopener">Open on YouTube ↗</a></p>
+    </details>
+  </div>
+</div></section>
+
+<section id="make" class="band make" aria-labelledby="make-h"><div class="wrap split">
+  <div>
+    <div class="eyebrow">Make your own</div>
+    <h2 id="make-h">Sew the tile</h2>
+    <p class="lede">A clear acrylic template of this exact pentagon, cut and shipped by SendCutSend. Trace it, cut your fabric, and build any floor on this page.</p>
+    <p><a class="btn go big" href="https://marketplace.sendcutsend.com/p/CA57W892/marjorie-rice-inspired-pentagon-quilt-template" rel="noopener">Get the template on SendCutSend ↗</a></p>
+    <p class="fine">The template only: quilts shown are examples and not for sale. The first one was made for a lifelong quilter who wanted a pentagon she could sew.</p>
+  </div>
+  <dl class="spec">
+    <dt>Template</dt><dd>Clear acrylic, 3 mm (0.118 in), 262 × 154 mm</dd>
+    <dt>Included</dt><dd>The acrylic template, plus a PDF template and layout instructions</dd>
+    <dt>Made by</dt><dd>David Nichols, cut in the USA by SendCutSend</dd>
+    <dt>Skill</dt><dd>All Y-seams, with up to six pieces meeting at one point. A real challenge for a confident quilter.</dd>
+  </dl>
+  <figure class="drawing">
+    <div id="template-drawing"></div>
+    <figcaption>The template's manufacturing drawing, in inches. The outer edge is the cutting line, ¼ in outside the dashed sewing line; the slots and corner holes let you mark the sewing line through the acrylic.</figcaption>
+  </figure>
+</div></section>
+<section id="about" class="sheet" aria-label="Anatomy of the tile"><div class="wrap">
   <div>
     <div class="fig">
       <svg viewBox="0 0 270 182" role="img" aria-label="The pentagon with corners A to E, split into two equilateral triangles and one flat isosceles triangle">
@@ -86,12 +137,14 @@
       <figure><svg id="u1" viewBox="0 0 100 100" role="img" aria-label="Ship trio"></svg><figcaption>Ship: one tile flipped</figcaption></figure>
     </div>
     <p>Any way of fitting windmills and ships together on a triangle grid is a pentagon floor. An exhaustive search for this page found 63 of them that repeat in 24 tiles or fewer, counting mirror images once. The parallel bond is the 64th and works differently: it never puts three E's together.</p>
-    <p>Marjorie Rice, a San Diego homemaker with no training past high school maths, found four new families of tiling pentagons in the 1970s. In 1995 she used this tile for a new pattern that now paves the lobby of the Mathematical Association of America in Washington. The Rice 1995 floor here is rebuilt from the published description of that pattern: windmills only, 18 tiles to a repeat.</p>
-    <p>The Quilt colours are modelled on a real quilt: one solid fabric to each tile, and no two similar fabrics ever touching.</p>
     <p class="src">Geometry and the TH name follow Sugimoto and Araki, <a href="https://arxiv.org/abs/1704.03997">Convex pentagon tilings and heptiamonds</a> (2017), who show the family is infinite and includes floors that never repeat.</p>
   </div>
 </div></section>
 </main>
+<footer><div class="wrap">
+  <p><b>The Versatile</b> by David Nichols · <a href="https://www.instagram.com/reel/DfVfQAzBQCX/" rel="noopener">Video</a> · <a href="https://www.youtube.com/watch?v=z2H__iYTN64" rel="noopener">Full talk</a> · <a href="https://marketplace.sendcutsend.com/p/CA57W892/marjorie-rice-inspired-pentagon-quilt-template" rel="noopener">Quilt template</a> · <a href="https://github.com/davidnichols/the-versatile" rel="noopener">Source</a></p>
+  <p>"The Versatile" is this page's title, not a published name: the tile is the TH-pentagon (Sugimoto and Araki). 64 is where the search stopped, not a limit of the tile.</p>
+</div></footer>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

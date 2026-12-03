@@ -12,6 +12,7 @@ npm run dev        # local dev server
 npm test           # geometry, floor and quilt-colour tests
 npm run build      # production build into dist/
 npm run og         # regenerate public/og-image.png and the icons
+npm run drawing    # regenerate src/assets/template-drawing.svg from assets/template-drawing.pdf (needs poppler: brew install poppler)
 ```
 
 ## Layout
@@ -27,12 +28,15 @@ npm run og         # regenerate public/og-image.png and the icons
 | `src/render.js` | Colour modes, canvas painting, SVG output. |
 | `src/exports.js` | PNG and SVG downloads of the floor and the poster. |
 | `src/main.js` | UI wiring, routing, keyboard, theme. |
+| `src/sections.js` | The story section's Instagram Reel and full-talk embeds, each loaded only when needed. |
+| `assets/template-drawing.pdf` | The quilt template's manufacturing drawing (Fusion). Source for `src/assets/template-drawing.svg`. |
+| `scripts/template-svg.js` | Converts that drawing to a themeable vector SVG. |
 | `scripts/og-image.js` | Builds the social preview and icons from the page's own geometry. |
 | `search/` | The exhaustive search that produced the floors. From inside `search/`: `node enumerate.js 28` (about 30 s), then `node build.js` (prints 63 and "type1 bad 0"). |
 
 ## Addresses
 
-`#poster` opens the poster. Each floor has its own address: `#rosette`, `#rice-1995`, `#parallel-bond`, then `#floor-4` to `#floor-64`.
+`#explore`, `#story`, `#make` and `#about` jump to the page sections. `#poster` opens the poster. Each floor has its own address: `#rosette`, `#rice-1995`, `#parallel-bond`, then `#floor-4` to `#floor-64`.
 
 ## Deploy
 
